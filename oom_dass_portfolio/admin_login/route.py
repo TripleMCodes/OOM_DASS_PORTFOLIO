@@ -1318,6 +1318,24 @@ def update_linktree_config():
     return {"message": "Configuration updated"}, 200
 
 
+@admin.route("/update handle", methods=["POST"])
+@login_required
+def update_handle():
+    from ..app import db
+    data = request.get_json() or {}
+    handle = (data.get("handle") or "").strip()
+    if not handle:
+        return {"message": "Error - Please provide a handle"}, 400 
+    config = LinktreeConfig.query.first()
+    if not config:  
+        config = LinktreeConfig(handle=handle)
+        db.session.add(config)  
+    else:
+        config.handle = handle  
+    db.session.commit()
+    return {"message": "Handle updated"}, 200
+
+
 @admin.route("/hero", methods=["POST"])
 @login_required
 def upsert_hero():

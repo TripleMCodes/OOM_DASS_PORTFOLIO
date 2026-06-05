@@ -325,6 +325,25 @@ function saveLatest() {
     });
 }
 
+function saveHandle() {
+    const handleInput = document.getElementById('handle');
+    const handle = handleInput.value.trim();
+
+    if (!handle) {
+        notify("Handle cannot be empty");
+        return;
+    }
+
+    fetch('/update handle', {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },           
+        body: JSON.stringify({ handle })
+    })
+    .then(r => r.json())
+    .then(j => notify(j.message))
+    .catch(() => notify('Error saving handle'));
+}
+
  const hamburger = document.getElementById("hamburger");
 const navLinks = document.getElementById("navLinks");
 

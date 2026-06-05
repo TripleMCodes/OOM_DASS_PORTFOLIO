@@ -1,22 +1,31 @@
 /* =========================
-   TERMS — HOME THEME
-   White/Cream + Gold + Soft Blue Aura
+   TERMS — ONYX CROWN THEME
+   Black & gold — matches all other pages in the suite.
 ========================= */
 
-:root{
-  --gold: #B78628;
-  --ink: #141414;
-  --muted: rgba(20,20,20,0.68);
-  --paper: #ffffff;
-  --cream: #f6f0e3;
+:root {
+  --gold:        #C9A84C;
+  --gold-bright: #F0C040;
+  --gold-soft:   rgba(201, 168, 76, 0.18);
+  --gold-glow:   rgba(201, 168, 76, 0.28);
 
-  --aura: rgba(132, 201, 240, 0.22);
-  --line: rgba(0,0,0,0.06);
-  --shadow: rgba(0,0,0,0.10);
+  --ink:      #0A0A0A;
+  --surface:  #111111;
+  --surface2: #1A1A1A;
+  --paper:    #141414;
+
+  --text:     #F0EDE6;
+  --muted:    rgba(240, 237, 230, 0.52);
+
+  --line:    rgba(201, 168, 76, 0.14);
+  --shadow:  rgba(0, 0, 0, 0.55);
+  --shadow2: rgba(0, 0, 0, 0.72);
 }
 
-/* HERO */
-.terms-hero{
+/* =========================
+   HERO
+========================= */
+.terms-hero {
   padding: 5rem 5% 2rem;
   text-align: center;
   display: flex;
@@ -25,9 +34,8 @@
   flex-direction: column;
 
   background:
-    radial-gradient(circle at 50% 30%, rgba(183,134,40,0.14), transparent 52%),
-    radial-gradient(circle at 50% 65%, rgba(132,201,240,0.12), transparent 60%),
-    linear-gradient(180deg, rgba(255,255,255,0.96), rgba(246,240,227,0.55));
+    radial-gradient(circle at 50% 30%, rgba(201, 168, 76, 0.12), transparent 52%),
+    linear-gradient(180deg, rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0.60));
   border-bottom: 1px solid var(--line);
   border-radius: 26px;
   margin-top: 2rem;
@@ -35,35 +43,37 @@
   overflow: hidden;
 }
 
-/* soft aura orb */
-.terms-hero::after{
-  content:"";
-  position:absolute;
-  left:50%;
-  top:62%;
+/* gold crown-glow orb */
+.terms-hero::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 62%;
   transform: translate(-50%, -50%);
   width: min(520px, 86vw);
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
   border-radius: 999px;
   z-index: -1;
+
   background:
-    radial-gradient(circle at 50% 50%, rgba(255,255,255,0.65), transparent 56%),
-    radial-gradient(circle at 50% 50%, var(--aura), transparent 68%);
+    radial-gradient(circle at 50% 50%, rgba(201, 168, 76, 0.12), transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(201, 168, 76, 0.07), transparent 68%);
+  filter: blur(1px);
   opacity: 0.9;
 }
 
-.terms-hero h1{
-  color: var(--ink);
+.terms-hero h1 {
+  color: var(--text);
   font-size: clamp(1.7rem, 3vw, 2.6rem);
   font-weight: 900;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  text-shadow: 0 0 32px rgba(201, 168, 76, 0.18);
 }
 
-/* gold divider under title */
-.terms-hero h1::after{
-  content:"";
-  display:block;
+.terms-hero h1::after {
+  content: "";
+  display: block;
   width: 92px;
   height: 2px;
   margin: 1rem auto 0;
@@ -71,46 +81,50 @@
   opacity: 0.9;
 }
 
-.terms-intro{
-  color: rgba(20,20,20,0.68);
+.terms-intro {
+  color: var(--muted);
   max-width: 900px;
   margin: 0.85rem auto 0;
   line-height: 1.85;
 }
 
-/* MAIN */
-.terms-main{
+/* =========================
+   MAIN
+========================= */
+.terms-main {
   max-width: 900px;
   margin: 2rem auto 3.5rem;
   padding: 0 5%;
 }
 
-/* SECTIONS (parchment glass cards) */
-.terms-section{
-  background: rgba(255,255,255,0.82);
+/* =========================
+   SECTIONS
+========================= */
+.terms-section {
+  background: var(--surface2);
   padding: 1.25rem 1.3rem;
   border-radius: 22px;
   margin-bottom: 1rem;
 
-  border: 1px solid rgba(183,134,40,0.18);
-  box-shadow: 0 14px 50px rgba(0,0,0,0.08);
+  border: 1px solid rgba(201, 168, 76, 0.14);
+  box-shadow: 0 14px 50px rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(12px);
   position: relative;
   overflow: hidden;
 }
 
-/* subtle gold sheen */
-.terms-section::before{
-  content:"";
-  position:absolute;
-  inset:-30%;
-  background: radial-gradient(circle at 20% 20%, rgba(183,134,40,0.10), transparent 55%);
+/* subtle gold corner sheen */
+.terms-section::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(circle at 20% 20%, rgba(201, 168, 76, 0.09), transparent 55%);
   opacity: 0.85;
   pointer-events: none;
 }
 
-.terms-section h2{
-  color: var(--ink);
+.terms-section h2 {
+  color: var(--text);
   margin-bottom: 0.6rem;
   font-size: 1rem;
   font-weight: 900;
@@ -119,22 +133,24 @@
 }
 
 .terms-section p,
-.terms-section li{
-  color: rgba(20,20,20,0.72);
+.terms-section li {
+  color: rgba(240, 237, 230, 0.68);
   line-height: 1.85;
 }
 
-.terms-section ul{
+.terms-section ul {
   margin-left: 1.1rem;
   margin-top: 0.7rem;
 }
 
-.terms-section li::marker{
+.terms-section li::marker {
   color: var(--gold);
 }
 
-/* Optional: tighten on small screens */
-@media (max-width: 480px){
-  .terms-hero{ padding: 3.4rem 1.25rem 1.6rem; border-radius: 22px; }
-  .terms-section{ padding: 1.05rem 1.05rem; border-radius: 18px; }
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 480px) {
+  .terms-hero    { padding: 3.4rem 1.25rem 1.6rem; border-radius: 22px; }
+  .terms-section { padding: 1.05rem; border-radius: 18px; }
 }

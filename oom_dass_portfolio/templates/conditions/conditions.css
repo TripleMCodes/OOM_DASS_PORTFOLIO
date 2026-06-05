@@ -1,33 +1,41 @@
 /* =========================
-   TERMS — HOME THEME
-   White/Cream + Gold + Soft Aura
+   TERMS (v2) — ONYX CROWN THEME
+   Black & gold — matches all other pages in the suite.
 ========================= */
 
-:root{
-  --gold: #B78628;
-  --ink: #141414;
-  --muted: rgba(20,20,20,0.68);
-  --paper: #ffffff;
-  --cream: #f6f0e3;
+:root {
+  --gold:        #C9A84C;
+  --gold-bright: #F0C040;
+  --gold-soft:   rgba(201, 168, 76, 0.18);
+  --gold-glow:   rgba(201, 168, 76, 0.28);
 
-  --aura: rgba(132, 201, 240, 0.22);
-  --line: rgba(0,0,0,0.06);
-  --shadow: rgba(0,0,0,0.10);
+  --ink:      #0A0A0A;
+  --surface:  #111111;
+  --surface2: #1A1A1A;
+  --paper:    #141414;
+
+  --text:     #F0EDE6;
+  --muted:    rgba(240, 237, 230, 0.52);
+
+  --line:    rgba(201, 168, 76, 0.14);
+  --shadow:  rgba(0, 0, 0, 0.55);
+  --shadow2: rgba(0, 0, 0, 0.72);
 }
 
-/* HERO */
-.terms-hero{
+/* =========================
+   HERO
+========================= */
+.terms-hero {
   padding: 5rem 5% 2rem;
-  display:flex;
+  display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
   text-align: center;
 
   background:
-    radial-gradient(circle at 50% 28%, rgba(183,134,40,0.14), transparent 52%),
-    radial-gradient(circle at 50% 62%, var(--aura), transparent 60%),
-    linear-gradient(180deg, rgba(255,255,255,0.96), rgba(246,240,227,0.55));
+    radial-gradient(circle at 50% 28%, rgba(201, 168, 76, 0.12), transparent 52%),
+    linear-gradient(180deg, rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0.60));
 
   border-bottom: 1px solid var(--line);
   border-radius: 26px;
@@ -36,31 +44,32 @@
   overflow: hidden;
 }
 
-/* soft halo orb */
-.terms-hero::after{
-  content:"";
-  position:absolute;
-  inset:-35%;
+/* gold crown-glow orb */
+.terms-hero::after {
+  content: "";
+  position: absolute;
+  inset: -35%;
   background:
-    radial-gradient(circle at 50% 50%, rgba(255,255,255,0.65), transparent 56%),
-    radial-gradient(circle at 50% 50%, var(--aura), transparent 68%);
+    radial-gradient(circle at 50% 50%, rgba(201, 168, 76, 0.10), transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(201, 168, 76, 0.06), transparent 68%);
+  filter: blur(1px);
   opacity: 0.9;
   pointer-events: none;
 }
 
-.terms-hero h1{
-  color: var(--ink);
+.terms-hero h1 {
+  color: var(--text);
   font-size: clamp(1.7rem, 3vw, 2.6rem);
   font-weight: 900;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   margin-bottom: 0.75rem;
+  text-shadow: 0 0 32px rgba(201, 168, 76, 0.18);
 }
 
-/* gold divider under title */
-.terms-hero h1::after{
-  content:"";
-  display:block;
+.terms-hero h1::after {
+  content: "";
+  display: block;
   width: 92px;
   height: 2px;
   margin: 1rem auto 0;
@@ -68,56 +77,65 @@
   opacity: 0.9;
 }
 
-.terms-hero p{
-  color: rgba(20,20,20,0.68);
+.terms-hero p {
+  color: var(--muted);
   max-width: 900px;
   line-height: 1.85;
   margin: 0.6rem auto 0;
 }
 
-/* MAIN */
-.terms-main{
+/* =========================
+   MAIN
+========================= */
+.terms-main {
   max-width: 950px;
   margin: 2rem auto 3.5rem;
   padding: 0 5%;
 }
 
-/* LAST UPDATED */
-.last-updated{
-  color: rgba(20,20,20,0.55);
+/* =========================
+   LAST UPDATED
+========================= */
+.last-updated {
+  color: var(--gold);
+  opacity: 0.65;
   font-size: 0.92rem;
-  text-align:center;
+  text-align: center;
   margin: 0 0 1.25rem;
   letter-spacing: 0.06em;
 }
 
-/* SECTION CARDS */
-.terms-section{
-  background: rgba(255,255,255,0.82);
-  border: 1px solid rgba(183,134,40,0.18);
+/* =========================
+   SECTION CARDS
+========================= */
+.terms-section {
+  background: var(--surface2);
+  border: 1px solid rgba(201, 168, 76, 0.14);
   border-radius: 22px;
   padding: 1.25rem 1.35rem;
   margin-bottom: 1rem;
 
-  box-shadow: 0 14px 50px rgba(0,0,0,0.08);
+  box-shadow: 0 14px 50px rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(12px);
   position: relative;
   overflow: hidden;
 }
 
-/* subtle gold wash */
-.terms-section::before{
-  content:"";
-  position:absolute;
-  inset:-30%;
-  background: radial-gradient(circle at 20% 20%, rgba(183,134,40,0.10), transparent 55%);
+/* subtle gold corner sheen */
+.terms-section::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background: radial-gradient(circle at 20% 20%, rgba(201, 168, 76, 0.09), transparent 55%);
   opacity: 0.85;
-  pointer-events:none;
+  pointer-events: none;
 }
 
-/* HEADINGS */
-.terms-section h2{
-  color: var(--ink);
+/* =========================
+   HEADINGS
+========================= */
+.terms-section h2 {
+  color: var(--text);
   font-size: 1rem;
   margin-bottom: 0.6rem;
   font-weight: 900;
@@ -125,37 +143,41 @@
   text-transform: uppercase;
 }
 
-/* TEXT */
+/* =========================
+   TEXT
+========================= */
 .terms-section p,
-.terms-section li{
-  color: rgba(20,20,20,0.72);
+.terms-section li {
+  color: rgba(240, 237, 230, 0.68);
   font-size: 0.98rem;
   line-height: 1.85;
 }
 
-.terms-section ul{
+.terms-section ul {
   margin-left: 1.1rem;
   margin-top: 0.7rem;
 }
 
-.terms-section li::marker{
+.terms-section li::marker {
   color: var(--gold);
 }
 
-/* MOBILE */
-@media (max-width: 480px){
-  .terms-hero{
+/* =========================
+   MOBILE
+========================= */
+@media (max-width: 480px) {
+  .terms-hero {
     padding: 3.4rem 1.25rem 1.6rem;
     border-radius: 22px;
   }
 
-  .terms-section{
-    padding: 1.05rem 1.05rem;
+  .terms-section {
+    padding: 1.05rem;
     border-radius: 18px;
   }
 
   .terms-section p,
-  .terms-section li{
+  .terms-section li {
     font-size: 0.95rem;
   }
 }

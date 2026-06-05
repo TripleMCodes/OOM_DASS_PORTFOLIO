@@ -224,8 +224,8 @@ class LinktreeConfig(db.Model):
     __tablename__ = 'linktree_config'
 
     id = db.Column(db.Integer, primary_key=True, nullable=False)
-    avatar = db.Column(db.Text, nullable=False, default='V')
-    name = db.Column(db.Text, nullable=False, default='Vickeykae')
+    avatar = db.Column(db.Text, nullable=False, default='O')
+    name = db.Column(db.Text, nullable=False, default='OOM DASS')
     handle = db.Column(db.Text, nullable=False, default='')
     bio = db.Column(db.Text, nullable=False, default='')
     email = db.Column(db.Text, nullable=False, default='example@gmail.com')
