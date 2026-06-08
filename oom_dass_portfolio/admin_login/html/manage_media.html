@@ -77,6 +77,12 @@
         </div>
 
         <div class='section'>
+            <h3>Current Handle</h3>
+            {% if handle %}
+                <p>Current handle: <strong id="handle">@{{ handle }}</strong></p>
+            {% else %}
+                <p>No handle set yet.</p>
+            {% endif %}
             <h3>Add handle</h3>
             <p>Enter the handle for each platform (without @). This is used to display the handle next to the icon on the media page.</p>
             <input type="text" placeholder="Handle (without @)" id="handle" value="{{ handle }}">

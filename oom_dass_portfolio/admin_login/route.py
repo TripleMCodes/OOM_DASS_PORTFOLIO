@@ -340,7 +340,7 @@ def update_profile_picture():
         try:
             upload_result = cloudinary.uploader.upload(
                 file,
-                folder="profile_pictures"
+                folder="profile_pictures_oom_dass"
             )
         except Exception as e:
             return {"message": f"Upload failed: {str(e)}"}, 500
@@ -397,7 +397,7 @@ def update_banner_picture():
         try:
             upload_result = cloudinary.uploader.upload(
                 file,
-                folder="profile_pictures"
+                folder="profile_pictures_oom_dass"
             )
         except Exception as e:
             return {"message": f"Upload failed: {str(e)}"}, 500
@@ -776,6 +776,9 @@ def manage_gallery():
 def manage_media():
    
     from ..app import db
+
+    config = LinktreeConfig.query.first()
+    handle = config.handle if config else ''
     
     media = {}
     # Try DB first
@@ -810,7 +813,7 @@ def manage_media():
     featured_playlist = media.get('featured_playlist', '')
     eps = media.get('eps', [])
     latest = media.get('latest', [])
-    return render_template('manage_media.html', streaming=streaming, featured_playlist=featured_playlist, eps=eps, latest=latest, singles=singles, albums=albums)
+    return render_template('manage_media.html', streaming=streaming, featured_playlist=featured_playlist, eps=eps, latest=latest, singles=singles, albums=albums, handle=handle)
 
 def _get_media_from_db():
     from ..app import db
@@ -1123,7 +1126,7 @@ def upload_gallery_image():
         try:
             upload_result = cloudinary.uploader.upload(
                 file,
-                folder="gallery_images"
+                folder="gallery_images_oom_dass"
             )
         except Exception as e:
             return {"message": f"Upload failed: {str(e)}"}, 500
@@ -1326,6 +1329,7 @@ def update_handle():
     handle = (data.get("handle") or "").strip()
     if not handle:
         return {"message": "Error - Please provide a handle"}, 400 
+    print(handle)
     config = LinktreeConfig.query.first()
     if not config:  
         config = LinktreeConfig(handle=handle)
@@ -1333,7 +1337,7 @@ def update_handle():
     else:
         config.handle = handle  
     db.session.commit()
-    return {"message": "Handle updated"}, 200
+    return {"message": "Handle updated", "handle": config.handle}, 200
 
 
 @admin.route("/hero", methods=["POST"])

@@ -1,3 +1,5 @@
+let handleholder = document.getElementById('handle');
+
 function notify(msg){ alert(msg); }
 
 d = {
@@ -340,7 +342,10 @@ function saveHandle() {
         body: JSON.stringify({ handle })
     })
     .then(r => r.json())
-    .then(j => notify(j.message))
+    .then(j => {
+        // document.getElementById('handle').textContent = j.handle;
+        notify(j.message);
+    })
     .catch(() => notify('Error saving handle'));
 }
 
