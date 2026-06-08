@@ -35,7 +35,7 @@ def index():
     name = user.name.upper() or ""
     about = user.short_about if user else ""
 
-    ga_id = Client.query.filter_by(name='vickykae').first()
+    ga_id = Client.query.filter_by(name='oom_dass').first()
     ga_id = ga_id.value if ga_id else None
 
     profile_pic_obj = ProfileImg.query.first()

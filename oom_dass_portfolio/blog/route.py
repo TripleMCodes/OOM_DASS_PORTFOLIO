@@ -18,7 +18,7 @@ def index():
     page = request.args.get("page", default=1, type=int)
     per_page = request.args.get("per_page", default=2, type=int)
 
-    ga_id = Client.query.filter_by(name='vickykae').first()
+    ga_id = Client.query.filter_by(name='oom_dass').first()
     ga_id = ga_id.value if ga_id else None
 
     # guardrails (so someone can't request per_page=5000)

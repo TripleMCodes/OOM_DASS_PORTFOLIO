@@ -92,18 +92,18 @@ def seed_media_config(db):
             {
                 "title": "Solitude",
                 "year": "2023",
-                "stream_url": "https://youtube.com/@vickykae",
+                "stream_url": "https://youtube.com/@oom_dass",
                 "buy_url": "https://bandcamp.com",
                 "artist": None
             }
         ],
-        "featured_playlist": "https://open.spotify.com/@vickykae",
+        "featured_playlist": "https://open.spotify.com/@oom_dass",
         "streaming": {
             "spotify": "https://spotify.com",
             "soundcloud": "https://on.soundcloud.com/vytY8liCK5auv86bYK",
             "youtubemusic": "https://www.youtube.com/@ConnorOdyssey",
-            "applemusic": "https://applemusic.com/@vi",
-            "audiomack": "https://audiomack.com/@vickykae",
+            "applemusic": "https://applemusic.com/@oom_dass",
+            "audiomack": "https://audiomack.com/@oom_dass",
             "bandcamp": "https://amazon.com"
         }
     }

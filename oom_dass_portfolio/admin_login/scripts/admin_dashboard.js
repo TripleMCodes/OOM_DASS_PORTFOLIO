@@ -293,7 +293,7 @@ if (ga4SaveBtn) {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    name: "vickykae",
+                    name: "oom_dass",
                     ga4_measurement_id: ga4MeasurementId
                 })
             });

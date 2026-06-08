@@ -23,7 +23,7 @@ def linktree_route():
     links = LinktreeLink.query.order_by(LinktreeLink.order).all()
     config = LinktreeConfig.query.first()
 
-    ga_id = Client.query.filter_by(name='vickykae').first()
+    ga_id = Client.query.filter_by(name='oom_dass').first()
     ga_id = ga_id.value if ga_id else None
 
 

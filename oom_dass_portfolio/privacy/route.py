@@ -14,7 +14,7 @@ privacy = Blueprint(
 @privacy.route('/privacy')
 def privacy_route():
 
-    ga_id = Client.query.filter_by(name='vickykae').first()
+    ga_id = Client.query.filter_by(name='oom_dass').first()
     ga_id = ga_id.value if ga_id else None
     user = User.query.first()
     name = user.name.upper() if user else "ARTIST"
