@@ -48,7 +48,7 @@ def _build_sqlite_uri(sqlite_path: Optional[str]) -> str:
     raw = (sqlite_path or "portfolio.db").strip()
     p = Path(raw).expanduser()
 
-    # Absolute path -> 4 slashes
+    # Absolute path
     if p.is_absolute():
         return f"sqlite:////{p.as_posix().lstrip('/')}"
     # Relative path -> 3 slashes
